@@ -1,0 +1,7 @@
+E:\VsProjects\gyuminServerAutoInstaller\gyuminServerAutoInstaller\bin\Debug\gyuminServerAutoInstaller.exe.config
+E:\VsProjects\gyuminServerAutoInstaller\gyuminServerAutoInstaller\bin\Debug\gyuminServerAutoInstaller.exe
+E:\VsProjects\gyuminServerAutoInstaller\gyuminServerAutoInstaller\bin\Debug\gyuminServerAutoInstaller.pdb
+E:\VsProjects\gyuminServerAutoInstaller\gyuminServerAutoInstaller\obj\Debug\gyuminServerAutoInstaller.csproj.AssemblyReference.cache
+E:\VsProjects\gyuminServerAutoInstaller\gyuminServerAutoInstaller\obj\Debug\gyuminServerAutoInstaller.csproj.CoreCompileInputs.cache
+E:\VsProjects\gyuminServerAutoInstaller\gyuminServerAutoInstaller\obj\Debug\gyuminServerAutoInstaller.exe
+E:\VsProjects\gyuminServerAutoInstaller\gyuminServerAutoInstaller\obj\Debug\gyuminServerAutoInstaller.pdb
