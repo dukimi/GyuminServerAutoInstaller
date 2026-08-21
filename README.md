@@ -1,8 +1,53 @@
 # Minecraft GyuminServer NeoForge Modpack Auto Installer
 
 > **Minecraft 1.21.1 GyuminServer NeoForge Modpack Auto Installer**
-> 
-> 마인크래프트 규민 서버 플레이를 위한 필수 모드, Java 21, NeoForge 모더 및 게임 디렉터리 설정을 한 번에 자동으로 진행해주는 C# 콘솔 프로그램입니다.
+
+---
+
+## 🇺🇸 English
+
+### 📌 Overview
+This repository provides an automated C# console installer for **Minecraft 1.21.1 Gyumin Server**. It handles everything required to play on the server—including Java 21, NeoForge mod loader, dedicated game directory linkage, and remote modpack synchronization—with a single execution.
+
+---
+
+### ✨ Features
+1. **Pre-flight System Checks**
+   - Verifies active internet connectivity via Google Ping test.
+   - Detects running Minecraft/Java processes to prevent file lock errors.
+   - Ensures the base `.minecraft` directory exists.
+2. **Automated Java 21 Setup**
+   - Checks local system for Java runtime; downloads Oracle JDK 21 installer and prompts with elevated UAC permissions if missing.
+3. **NeoForge 1.21.1 Loader Installation**
+   - Detects if NeoForge installer is needed and runs `--installClient` automatically.
+4. **Dedicated Game Directory Configuration**
+   - Isolates server files into `.minecraft/_neoforge_1.21.1`.
+   - Automatically migrates existing `options.txt` to keep keybinds and display options intact.
+   - Updates `launcher_profiles.json` to assign the isolated game directory directly to official Minecraft launcher profiles.
+5. **Smart Modpack Synchronization**
+   - Fetches configuration from remote `modpack.json`.
+   - Real-time download progress bar displaying speed, percentage, and MBs.
+   - **Legacy Cleanup**: Automatically detects and deletes outdated/removed `.jar` files in local mods directory.
+   - Downloads missing or updated mods efficiently.
+
+---
+
+### 🚀 How to Use
+1. **Prerequisites**
+   - Open official Minecraft Launcher and run **Minecraft 1.21.1** (Vanilla) at least once.
+2. **Run Installer**
+   - Download and run the compiled `.exe` file.
+   - If prompted for Java 21 installation, complete the setup wizard and rerun the installer.
+3. **Play**
+   - Once completed, launch the official Minecraft Launcher.
+   - Select the **NeoForge 1.21.1** profile and hit **Play**.
+
+---
+
+### 🛠 Tech Stack & Requirements
+- **Language**: C#
+- **Target OS**: Windows 10/11 (x64)
+- **Target Game Version**: Minecraft 1.21.1 (NeoForge)
 
 ---
 
@@ -50,52 +95,5 @@
 
 ### 🛠 기술 스택 및 요구 사항 (Tech Stack & Requirements)
 - **Language**: C# (.NET Framework / .NET Console)
-- **Target OS**: Windows 10/11 (x64)
-- **Target Game Version**: Minecraft 1.21.1 (NeoForge)
-
----
-
-## 🇺🇸 English
-
-### 📌 Overview
-This repository provides an automated C# console installer for **Minecraft 1.21.1 Gyumin Server**. It handles everything required to play on the server—including Java 21, NeoForge mod loader, dedicated game directory linkage, and remote modpack synchronization—with a single execution.
-
----
-
-### ✨ Features
-1. **Pre-flight System Checks**
-   - Verifies active internet connectivity via Google Ping test.
-   - Detects running Minecraft/Java processes to prevent file lock errors.
-   - Ensures the base `.minecraft` directory exists.
-2. **Automated Java 21 Setup**
-   - Checks local system for Java runtime; downloads Oracle JDK 21 installer and prompts with elevated UAC permissions if missing.
-3. **NeoForge 1.21.1 Loader Installation**
-   - Detects if NeoForge installer is needed and runs `--installClient` automatically.
-4. **Dedicated Game Directory Configuration**
-   - Isolates server files into `.minecraft/_neoforge_1.21.1`.
-   - Automatically migrates existing `options.txt` to keep keybinds and display options intact.
-   - Updates `launcher_profiles.json` to assign the isolated game directory directly to official Minecraft launcher profiles.
-5. **Smart Modpack Synchronization**
-   - Fetches configuration from remote `modpack.json`.
-   - Real-time download progress bar displaying speed, percentage, and MBs.
-   - **Legacy Cleanup**: Automatically detects and deletes outdated/removed `.jar` files in local mods directory.
-   - Downloads missing or updated mods efficiently.
-
----
-
-### 🚀 How to Use
-1. **Prerequisites**
-   - Open official Minecraft Launcher and run **Minecraft 1.21.1** (Vanilla) at least once.
-2. **Run Installer**
-   - Download and run the compiled `.exe` file.
-   - If prompted for Java 21 installation, complete the setup wizard and rerun the installer.
-3. **Play**
-   - Once completed, launch the official Minecraft Launcher.
-   - Select the **NeoForge 1.21.1** profile and hit **Play**.
-
----
-
-### 🛠 Tech Stack & Requirements
-- **Language**: C#
 - **Target OS**: Windows 10/11 (x64)
 - **Target Game Version**: Minecraft 1.21.1 (NeoForge)
