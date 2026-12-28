@@ -5,3 +5,10 @@ E:\VsProjects\gyuminServerAutoInstaller\gyuminServerAutoInstaller\obj\Debug\gyum
 E:\VsProjects\gyuminServerAutoInstaller\gyuminServerAutoInstaller\obj\Debug\gyuminServerAutoInstaller.csproj.CoreCompileInputs.cache
 E:\VsProjects\gyuminServerAutoInstaller\gyuminServerAutoInstaller\obj\Debug\gyuminServerAutoInstaller.exe
 E:\VsProjects\gyuminServerAutoInstaller\gyuminServerAutoInstaller\obj\Debug\gyuminServerAutoInstaller.pdb
+C:\Users\dukimi\source\repos\dukimi\GyuminServerAutoInstaller\gyuminServerAutoInstaller\bin\Debug\gyuminServerAutoInstaller.exe.config
+C:\Users\dukimi\source\repos\dukimi\GyuminServerAutoInstaller\gyuminServerAutoInstaller\bin\Debug\gyuminServerAutoInstaller.exe
+C:\Users\dukimi\source\repos\dukimi\GyuminServerAutoInstaller\gyuminServerAutoInstaller\bin\Debug\gyuminServerAutoInstaller.pdb
+C:\Users\dukimi\source\repos\dukimi\GyuminServerAutoInstaller\gyuminServerAutoInstaller\obj\Debug\gyuminServerAutoInstaller.csproj.AssemblyReference.cache
+C:\Users\dukimi\source\repos\dukimi\GyuminServerAutoInstaller\gyuminServerAutoInstaller\obj\Debug\gyuminServerAutoInstaller.csproj.CoreCompileInputs.cache
+C:\Users\dukimi\source\repos\dukimi\GyuminServerAutoInstaller\gyuminServerAutoInstaller\obj\Debug\gyuminServerAutoInstaller.exe
+C:\Users\dukimi\source\repos\dukimi\GyuminServerAutoInstaller\gyuminServerAutoInstaller\obj\Debug\gyuminServerAutoInstaller.pdb

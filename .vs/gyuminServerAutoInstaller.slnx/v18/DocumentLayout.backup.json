@@ -1,9 +1,9 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "E:\\VsProjects\\gyuminServerAutoInstaller\\",
+  "WorkspaceRootPath": "C:\\Users\\dukimi\\source\\repos\\dukimi\\GyuminServerAutoInstaller\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{90333C73-47E7-4B33-A2A8-B98803A69CB8}|gyuminServerAutoInstaller\\gyuminServerAutoInstaller.csproj|e:\\vsprojects\\gyuminserverautoinstaller\\gyuminserverautoinstaller\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{90333C73-47E7-4B33-A2A8-B98803A69CB8}|gyuminServerAutoInstaller\\gyuminServerAutoInstaller.csproj|C:\\Users\\dukimi\\source\\repos\\dukimi\\GyuminServerAutoInstaller\\gyuminserverautoinstaller\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{90333C73-47E7-4B33-A2A8-B98803A69CB8}|gyuminServerAutoInstaller\\gyuminServerAutoInstaller.csproj|solutionrelative:gyuminserverautoinstaller\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -14,20 +14,29 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 2,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Program.cs",
-              "DocumentMoniker": "E:\\VsProjects\\gyuminServerAutoInstaller\\gyuminServerAutoInstaller\\Program.cs",
+              "DocumentMoniker": "C:\\Users\\dukimi\\source\\repos\\dukimi\\GyuminServerAutoInstaller\\gyuminServerAutoInstaller\\Program.cs",
               "RelativeDocumentMoniker": "gyuminServerAutoInstaller\\Program.cs",
-              "ToolTip": "E:\\VsProjects\\gyuminServerAutoInstaller\\gyuminServerAutoInstaller\\Program.cs",
+              "ToolTip": "C:\\Users\\dukimi\\source\\repos\\dukimi\\GyuminServerAutoInstaller\\gyuminServerAutoInstaller\\Program.cs",
               "RelativeToolTip": "gyuminServerAutoInstaller\\Program.cs",
-              "ViewState": "AgIAAFgAAAAAAAAAAAAswG0AAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAE4EAAAAAAAAAAAswFkEAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-08-20T08:26:48.258Z",
-              "EditorCaption": ""
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             }
           ]
         }
