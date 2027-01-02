@@ -43,7 +43,7 @@ public class ModpackConfig
     public string javaUrl { get; set; }             // 선택: 비우면 Eclipse Temurin JRE 사용
     public string javaSha256 { get; set; }          // 선택
     public string profileName { get; set; } = "GyuminServer";
-    public string profileIcon { get; set; } = "Grass";
+    public string profileIcon { get; set; }         // 선택: base64 PNG(128x128), 그 값이 담긴 파일의 https 주소, 또는 기본 아이콘 이름
     public string gameDirName { get; set; }         // 선택: 기본 _neoforge_{mcVersion}
     public int memoryMb { get; set; }               // 선택: 0이면 런처 기본값
     public bool downloadEnabled { get; set; } = true;   // false면 설치 차단 (서버를 운영하지 않을 때)
@@ -258,7 +258,8 @@ static class Program
         CopyVanillaOptions(mcDir, gameDir);
 
         Log.Line("\n[4/4] 런처 프로필 설정 중...");
-        UpdateProfiles(config, gameDir, profileFiles, state);
+        string icon = await LoadIconAsync(config.profileIcon);
+        UpdateProfiles(config, gameDir, profileFiles, state, icon);
         SaveState(statePath, state);
 
         Log.Line("\n===========================================================", ConsoleColor.Green);
@@ -755,7 +756,7 @@ static class Program
 
     // ---------------------------------------------------------------- 런처 프로필
 
-    static void UpdateProfiles(ModpackConfig config, string gameDir, List<string> profileFiles, InstallState state)
+    static void UpdateProfiles(ModpackConfig config, string gameDir, List<string> profileFiles, InstallState state, string icon)
     {
         string javaArgs = config.memoryMb > 0 ? $"-Xmx{LimitMemory(config.memoryMb)}M" : null;
 
@@ -773,9 +774,10 @@ static class Program
             var profile = profiles.ContainsKey(PROFILE_KEY) ? profiles[PROFILE_KEY] as Dictionary<string, object> : null;
             bool isNew = profile == null;
             if (isNew)
-                profiles[PROFILE_KEY] = profile = new Dictionary<string, object> { { "created", now }, { "type", "custom" }, { "icon", config.profileIcon } };
+                profiles[PROFILE_KEY] = profile = new Dictionary<string, object> { { "created", now }, { "type", "custom" }, { "icon", "Grass" } };
 
             profile["name"] = config.profileName;
+            if (icon != null) profile["icon"] = icon; // 값이 없거나 잘못되면 기존 아이콘 유지
             profile["lastVersionId"] = config.versionId;
             profile["gameDir"] = gameDir;
             profile["lastUsed"] = now;
@@ -794,6 +796,57 @@ static class Program
         }
         state.javaArgs = javaArgs;
         Log.Line($"  >> [{config.profileName}] 프로필 준비 완료");
+    }
+
+    /// <summary>값이 주소이면 파일(base64 텍스트 또는 PNG)을 받아서 처리. 실패해도 설치는 계속</summary>
+    static async Task<string> LoadIconAsync(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value) || !value.Trim().StartsWith("http", StringComparison.OrdinalIgnoreCase))
+            return ResolveIcon(value);
+        try
+        {
+            byte[] bytes = await WithRetryAsync(() => http.GetByteArrayAsync(CheckUrl(value.Trim())));
+            bool isPng = bytes.Length > 4 && bytes[0] == 0x89 && bytes[1] == 'P';
+            string content = isPng ? Convert.ToBase64String(bytes) : utf8.GetString(bytes).TrimStart('\uFEFF').Trim();
+            // 파일 내용은 이미지여야 함 (짧은 글자가 아이콘 이름으로 처리되지 않도록)
+            if (!content.StartsWith("iVBORw0KGgo") && !content.StartsWith("data:image/png;base64,"))
+                return IconWarning("주소의 파일이 base64 PNG가 아닙니다.");
+            return ResolveIcon(content);
+        }
+        catch (InstallException ex) { return IconWarning(ex.Message); }
+    }
+
+    /// <summary>profileIcon 값을 런처가 읽는 형식으로 바꿈. 쓸 수 없는 값이면 null</summary>
+    static string ResolveIcon(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return null;
+        value = value.Trim();
+
+        const string PREFIX = "data:image/png;base64,";
+        string data;
+        if (value.StartsWith(PREFIX, StringComparison.OrdinalIgnoreCase)) data = value.Substring(PREFIX.Length);
+        else if (value.StartsWith("iVBORw0KGgo")) data = value;     // 앞머리 없이 base64만 적은 PNG
+        else if (value.Length <= 40 && value.All(c => char.IsLetterOrDigit(c) || c == '_')) return value; // 기본 아이콘 이름
+        else return IconWarning("base64 PNG 값이 아닙니다.");
+
+        byte[] png;
+        try { png = Convert.FromBase64String(data); }
+        catch (FormatException) { return IconWarning("base64 값이 잘렸거나 잘못되었습니다."); }
+
+        // PNG 서명과 크기(16~23번째 바이트) 확인
+        if (png.Length < 24 || png[0] != 0x89 || png[1] != 'P' || png[2] != 'N' || png[3] != 'G')
+            return IconWarning("PNG 이미지가 아닙니다.");
+        int width = (png[16] << 24) | (png[17] << 16) | (png[18] << 8) | png[19];
+        int height = (png[20] << 24) | (png[21] << 16) | (png[22] << 8) | png[23];
+        if (width != 128 || height != 128) return IconWarning($"크기가 128x128이어야 합니다. (현재 {width}x{height})");
+
+        return PREFIX + Convert.ToBase64String(png);
+    }
+
+    static string IconWarning(string reason)
+    {
+        Log.Line("  [안내] 프로필 아이콘을 적용하지 못했습니다: " + reason, ConsoleColor.Yellow);
+        return null;
     }
 
     /// <summary>PC 메모리의 절반을 넘지 않도록 제한 (최소 2GB)</summary>
@@ -926,7 +979,7 @@ static class Program
     static void BackupPersonalFiles(List<string> gameDirs)
     {
         string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
-        string backupRoot = Path.Combine(desktop, "GyuminServer_백업_" + DateTime.Now.ToString("yyyyMMdd_HHmmss"));
+        string backupRoot = Path.Combine(desktop, "GyuminServer_backup_" + DateTime.Now.ToString("yyyyMMdd_HHmmss"));
         bool saved = false;
         foreach (string gameDir in gameDirs)
             foreach (string source in Directory.GetDirectories(gameDir))
